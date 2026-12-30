@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="KAS PRIBADI">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>KAS PRIBADI</title>
+<style>
+:root{--bg:#090909;--panel:#151515;--panel2:#1d1d1d;--gold:#e8bd42;--gold2:#ffe28a;--muted:#999;--green:#32cf79;--red:#ff5b5b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f7f7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 calc(82px + env(safe-area-inset-bottom));}
+.app{max-width:560px;margin:auto;padding:18px 16px}.top{display:flex;align-items:center;justify-content:space-between;margin:8px 0 20px}.brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border:2px solid var(--gold);border-radius:14px;display:grid;place-items:center;color:var(--gold);font-weight:900;font-size:22px}.brand strong{display:block;letter-spacing:1.3px}.brand small{color:var(--muted)}.date{color:var(--muted);font-size:12px}
+h1{font-size:23px;margin:0 0 5px}h2{font-size:17px;margin:0}.muted{color:var(--muted);font-size:13px}.balance{background:linear-gradient(135deg,#6f5010,#d9a928 52%,#72520d);color:#171106;border-radius:22px;padding:20px;margin:16px 0;box-shadow:0 10px 30px #b88a2422}.balance .label{font-size:13px;font-weight:650}.amount{font-size:30px;font-weight:850;margin:10px 0;letter-spacing:-.7px}.balance small{opacity:.8}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}.stat,.section,.item{background:var(--panel);border:1px solid #292929;border-radius:17px;padding:15px}.stat .symbol{font-size:20px}.stat b{display:block;font-size:17px;margin-top:8px}.green{color:var(--green)}.red{color:var(--red)}.gold{color:var(--gold)}.section{margin-top:18px}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.link{border:0;background:none;color:var(--gold);font-weight:700}.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.btn{border:0;border-radius:13px;padding:14px 12px;background:var(--gold);color:#171106;font-weight:800;font-size:14px}.btn.secondary{background:#252525;color:var(--gold);border:1px solid #4a3b16}.field{width:100%;padding:13px;border-radius:12px;border:1px solid #363636;background:#101010;color:white;font-size:16px;margin:7px 0 13px}.field:focus{outline:1px solid var(--gold)}label{font-size:13px;color:#c9c9c9}.tabs{position:fixed;bottom:0;left:0;right:0;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:#101010ed;border-top:1px solid #292929;display:flex;justify-content:space-around;backdrop-filter:blur(14px);z-index:5}.tab{background:none;border:0;color:#888;font-size:11px;display:grid;gap:4px;justify-items:center;min-width:60px}.tab span{font-size:20px}.tab.active{color:var(--gold)}.transaction{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid #292929}.transaction:last-child{border:0}.txleft{display:flex;align-items:center;gap:10px;min-width:0}.circle{width:38px;height:38px;border-radius:13px;background:#202020;display:grid;place-items:center}.txname{font-weight:650;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.txdate{font-size:11px;color:var(--muted);margin-top:4px}.txamount{font-weight:750;font-size:13px;white-space:nowrap}.hidden{display:none!important}.empty{text-align:center;color:var(--muted);padding:28px 8px;font-size:13px}.barrow{display:flex;align-items:center;gap:9px;margin:13px 0}.barlabel{width:90px;font-size:12px;color:#bbb}.barbg{height:10px;background:#292929;border-radius:9px;flex:1;overflow:hidden}.barfill{height:100%;border-radius:9px;background:var(--gold)}.barvalue{font-size:11px;color:#ccc;width:80px;text-align:right}.danger{color:var(--red);background:#2a1515;border:1px solid #542727}.foot{color:#666;text-align:center;font-size:11px;margin:22px 0}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="top"><div class="brand"><div class="logo">K</div><div><strong>KAS PRIBADI</strong><small>Kelola uang lebih mudah</small></div></div><div class="date" id="today"></div></header>
+<section id="home">
+<h1>Ringkasan Keuangan</h1><div class="muted">Pantau kondisi keuanganmu hari ini.</div>
+<div class="balance"><div class="label">TOTAL SALDO</div><div class="amount" id="balance">Rp0</div><small>Saldo dihitung dari seluruh transaksi yang dicatat</small></div>
+<div class="stats"><div class="stat"><div class="symbol green">↗</div><div class="muted">Pemasukan</div><b class="green" id="income">Rp0</b></div><div class="stat"><div class="symbol red">↘</div><div class="muted">Pengeluaran</div><b class="red" id="expense">Rp0</b></div></div>
+<div class="section"><div class="sectionhead"><h2>Aksi cepat</h2></div><div class="quick"><button class="btn" onclick="show('add');setType('in')">＋ Pemasukan</button><button class="btn secondary" onclick="show('add');setType('out')">－ Pengeluaran</button></div></div>
+<div class="section"><div class="sectionhead"><h2>Transaksi terbaru</h2><button class="link" onclick="show('history')">Lihat semua</button></div><div id="recent"></div></div>
+</section>
+<section id="add" class="hidden">
+<h1>Tambah Transaksi</h1><div class="muted">Catat uang masuk atau keluar.</div>
+<div class="section">
+<label>Jenis transaksi</label><div class="quick"><button id="inBtn" class="btn" onclick="setType('in')">Pemasukan</button><button id="outBtn" class="btn secondary" onclick="setType('out')">Pengeluaran</button></div>
+<label for="amountInput">Nominal (Rp)</label><input class="field" id="amountInput" type="number" min="1" inputmode="numeric" placeholder="Contoh: 150000">
+<label for="category">Kategori</label><select class="field" id="category"><option>Gaji</option><option>Bisnis</option><option>Transfer</option><option>Makanan</option><option>Transportasi</option><option>Tagihan</option><option>Belanja</option><option>Lainnya</option></select>
+<label for="note">Keterangan</label><input class="field" id="note" maxlength="70" placeholder="Contoh: uang makan">
+<label for="txdate">Tanggal</label><input class="field" id="txdate" type="date">
+<button class="btn" style="width:100%" onclick="saveTx()">Simpan transaksi</button>
+</div>
+</section>
+<section id="history" class="hidden"><h1>Mutasi Transaksi</h1><div class="muted">Semua catatan pemasukan dan pengeluaran.</div><div class="section"><div id="alltx"></div></div></section>
+<section id="report" class="hidden"><h1>Laporan Keuangan</h1><div class="muted">Ringkasan berdasarkan semua transaksi tersimpan.</div><div class="section"><h2>Perbandingan</h2><div id="bars"></div></div><div class="stats" style="margin-top:12px"><div class="stat"><div class="muted">Total masuk</div><b class="green" id="rIncome">Rp0</b></div><div class="stat"><div class="muted">Total keluar</div><b class="red" id="rExpense">Rp0</b></div></div></section>
+<section id="profile" class="hidden"><h1>Pengaturan</h1><div class="muted">Pengaturan aplikasi dan data.</div><div class="section"><h2>Data aplikasi</h2><p class="muted">Data disimpan di browser pada perangkat ini. Jangan hapus data Safari jika belum membuat cadangan.</p><button class="btn secondary" style="width:100%;margin:8px 0" onclick="exportData()">Unduh cadangan data</button><label for="importFile">Pulihkan dari file cadangan</label><input id="importFile" class="field" type="file" accept="application/json" onchange="importData(event)"><button class="btn danger" style="width:100%;margin-top:8px" onclick="clearData()">Hapus semua transaksi</button></div><div class="foot">KAS PRIBADI • Versi 1.0</div></section>
+</main>
+<nav class="tabs"><button class="tab active" data-page="home" onclick="show('home')"><span>⌂</span>Beranda</button><button class="tab" data-page="add" onclick="show('add')"><span>＋</span>Tambah</button><button class="tab" data-page="history" onclick="show('history')"><span>⇄</span>Mutasi</button><button class="tab" data-page="report" onclick="show('report')"><span>▥</span>Laporan</button><button class="tab" data-page="profile" onclick="show('profile')"><span>⚙</span>Profil</button></nav>
+<script>
+const KEY='kas_pribadi_transactions_v1';let tx=JSON.parse(localStorage.getItem(KEY)||'[]');let type='in';
+const rupiah=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n||0);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function persist(){localStorage.setItem(KEY,JSON.stringify(tx));render()}
+function setType(t){type=t;document.getElementById('inBtn').className=t==='in'?'btn':'btn secondary';document.getElementById('outBtn').className=t==='out'?'btn':'btn secondary'}
+function show(page){document.querySelectorAll('main section').forEach(s=>s.classList.add('hidden'));document.getElementById(page).classList.remove('hidden');document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.page===page));render()}
+function saveTx(){let amount=Number(document.getElementById('amountInput').value);if(!amount||amount<1){alert('Masukkan nominal yang benar.');return}tx.unshift({id:Date.now(),type,amount,category:document.getElementById('category').value,note:document.getElementById('note').value.trim(),date:document.getElementById('txdate').value||new Date().toISOString().slice(0,10)});persist();document.getElementById('amountInput').value='';document.getElementById('note').value='';show('home');alert('Transaksi berhasil disimpan.')}
+function txHTML(x){return `<div class="transaction"><div class="txleft"><div class="circle ${x.type==='in'?'green':'red'}">${x.type==='in'?'↗':'↘'}</div><div style="min-width:0"><div class="txname">${esc(x.note||x.category)}</div><div class="txdate">${esc(x.category)} • ${esc(x.date)}</div></div></div><div style="text-align:right"><div class="txamount ${x.type==='in'?'green':'red'}">${x.type==='in'?'+':'−'}${rupiah(x.amount)}</div><button class="link" style="font-size:11px;padding:5px 0" onclick="removeTx(${x.id})">Hapus</button></div></div>`}
+function removeTx(id){if(confirm('Hapus transaksi ini?')){tx=tx.filter(x=>x.id!==id);persist()}}
+function render(){let inc=tx.filter(x=>x.type==='in').reduce((a,x)=>a+x.amount,0),out=tx.filter(x=>x.type==='out').reduce((a,x)=>a+x.amount,0);document.getElementById('balance').textContent=rupiah(inc-out);document.getElementById('income').textContent=rupiah(inc);document.getElementById('expense').textContent=rupiah(out);document.getElementById('rIncome').textContent=rupiah(inc);document.getElementById('rExpense').textContent=rupiah(out);let recent=tx.slice(0,5).map(txHTML).join('')||'<div class="empty">Belum ada transaksi. Tambahkan catatan pertama kamu.</div>';document.getElementById('recent').innerHTML=recent;document.getElementById('alltx').innerHTML=tx.map(txHTML).join('')||'<div class="empty">Belum ada transaksi.</div>';let max=Math.max(inc,out,1);document.getElementById('bars').innerHTML=[['Pemasukan',inc,'green'],['Pengeluaran',out,'red']].map(([n,v,c])=>`<div class="barrow"><div class="barlabel">${n}</div><div class="barbg"><div class="barfill" style="width:${v/max*100}%;background:var(--${c})"></div></div><div class="barvalue">${rupiah(v)}</div></div>`).join('')}
+function exportData(){let blob=new Blob([JSON.stringify(tx,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='cadangan-kas-pribadi.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d))throw 0;tx=d;persist();alert('Cadangan berhasil dipulihkan.')}catch{alert('File cadangan tidak valid.')}};r.readAsText(f)}
+function clearData(){if(confirm('Yakin hapus semua transaksi? Tindakan ini tidak bisa dibatalkan.')){tx=[];persist()}}
+document.getElementById('today').textContent=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});document.getElementById('txdate').value=new Date().toISOString().slice(0,10);render();
+if('serviceWorker'in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script>
+</body></html>
